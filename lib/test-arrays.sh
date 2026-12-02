@@ -1,9 +1,10 @@
 #!/bin/bash
 
-source ${HOME}/code/bash/bashLibs/test.sh
-source ${HOME}/code/bash/bashLibs/arrays.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "${SCRIPT_DIR}/test.sh"
+source "${SCRIPT_DIR}/arrays.sh"
 
-testArray1=("0" "1" "2" "3" "4") 
+testArray1=("0" "1" "2" "3" "4")
 declare -a emptyTestArray1
 testString1="0,1,2,3,4"
 

@@ -399,7 +399,7 @@ checkWin() {
         unset pointStreakMirrored
         i=0
         mirroredIindex=$(mirrorIndex ${boardWidth} ${i})
-        for ((j = ${k}; j < ${boardHeight}; j++)); do
+        for ((j = ${k}; j < ${boardHeight} && i < ${boardWidth}; j++)); do
             this=${board[$i]:$j:1}
             coordinates=$(makePoint "$i $j")
             coordinatesMirrored=$(makePoint "$mirroredIindex $j")
@@ -408,6 +408,7 @@ checkWin() {
             buildStreak 2 ${coordinatesMirrored} ${thisMirrored}
             addWinner
             ((i++))
+            ((mirroredIindex--))
         done
     done
 
@@ -418,7 +419,7 @@ checkWin() {
         unset pointStreakMirrored
         i=${k}
         mirroredIindex=$(mirrorIndex ${boardWidth} ${i})
-        let "stepsToRightEnd = ${boardWidth} - ${k} - 1"
+        let "stepsToRightEnd = ${boardWidth} - ${k}"
         steps=$(min ${boardHeight} ${stepsToRightEnd})
         for ((j = 0; j < ${steps}; j++)); do
             this=${board[$i]:$j:1}
@@ -529,9 +530,6 @@ createListFromSaveFile() {
     echo -e "${entryList}"
 }
 
-# echo -e "DEBUG: createListfromsavefeile players keyword:"
-# createListFromSaveFile $1 "board:" # DEBUG
-
 extractKeyValueFromSaveFile() {
     local saveFilePath=$1
     local keyword=$2
@@ -599,7 +597,7 @@ else
             g) winningCondition="${OPTARG}" ;;
             w) boardWidth="${OPTARG}" ;;
             h) boardHeight="${OPTARG}" ;;
-            r) randomOrder="${OPTARG}" ;;
+            r) randomOrder="true" ;;
         esac
     done
     if [ ${#cliColors[@]} -gt 0 ]; then
@@ -616,5 +614,3 @@ refreshScreen
 gameLoop
 
 gameOver
-
-# echo "DEBUG: Winning Coordinates: ${winningCoordinates[@]}"

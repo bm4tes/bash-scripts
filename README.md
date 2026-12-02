@@ -10,19 +10,19 @@ Eine Erweiterung von *Vier Gewinnt* für 2 bis 4 Spieler im Terminal:
 
 * **Twist:** Statt einen Stein einzuwerfen, kann ein Spieler das gesamte Spielfeld vertikal umdrehen (`f`).
 * **Spielstände:** Speichern (`s`) und Laden von Partien als `.saveGame`-Datei.
-* **Initialsierung:**
-    * Interaktiv Menu
+* **Initialisierung:**
+    * Interaktives Menü
     * **CLI-Optionen:** Direkter Start per Kommandozeilenparameter möglich:
 
         ```bash
-        ./flip4.sh -p Alice -p Bob -c red -c yellow -r true
+        ./flip4.sh -p Alice -p Bob -c red -c yellow -r
         ```
 
     * `-p <Name>`: Spieler hinzufügen (2–4 Spieler)
     * `-c <Farbe>`: Farbe zuweisen (`red`, `yellow`, `blue`, `green`)
     * `-w <Breite>` / `-h <Höhe>`: Spielfeldgröße anpassen (Standard: 8x6)
     * `-g <Anzahl>`: Benötigte Steine zum Gewinnen (Standard: 4)
-    * `-r true`: Zugreihenfolge zufällig mischen
+    * `-r`: Zugreihenfolge zufällig mischen
 
 
 ### 2. Mastermind (`./masterMind.sh`)

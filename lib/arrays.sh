@@ -3,17 +3,17 @@
 arrays_reverse() {
     local inputArray=("$@")
     local min=0
-    local max=${#inputArray[@]}; ((max--))
+    local max=${#inputArray[@]}
+    ((max--))
 
-    while [[ "$min" -lt "$max" ]]
-    do
+    while [[ "$min" -lt "$max" ]]; do
         # Swap current first and last elements
         local x="${inputArray[$min]}"
         inputArray[$min]="${inputArray[$max]}"
         inputArray[$max]="${x}"
 
         # Move closer
-        (( min++, max-- ))
+        ((min++, max--))
     done
     echo "${inputArray[*]}"
 }
@@ -23,7 +23,7 @@ arrays_convertToCSV() {
     local arraySize=${2}
     local separator=${3}
     local csvString
-    for ((i = 0 ; i < ${arraySize} ; i++)); do
+    for ((i = 0; i < ${arraySize}; i++)); do
         if [[ ${i} -eq 0 ]]; then
             csvString="${inputArrayVarName[${i}]}"
         else
@@ -37,8 +37,9 @@ arrays_convertCSVtoArray() {
     local inputString=${1}
     local separator=${2}
     local outputArray
-    entries=$(echo ${inputString} |\
-        awk -F${separator} '{
+    entries=$(
+        echo ${inputString} |
+            awk -F${separator} '{
             for (i = 1; i <= NF; i++){
               print $i
             }
@@ -56,7 +57,7 @@ arrays_randomIndexList() {
     local inputArray=("$@")
     local arraySize=${#inputArray[@]}
     local indexList=""
-    for ((i = 0 ; i < ${arraySize} ; i++)); do
+    for ((i = 0; i < ${arraySize}; i++)); do
         if [[ $i -eq 0 ]]; then
             indexList="${i}"
         else
@@ -89,10 +90,3 @@ arrays_rearrange() {
         arrays_rearrangedArray+=("${inputArrayVarName[${index}]}")
     done
 }
-
-# toll() {
-#     local -n inputArrayVarName=${1}
-#     arrays_shuffle "${inputArrayVarName[@]}"
-#     unset ${inputArrayVarName}
-#     ${inputArrayVarName}=("${arrays_shuffledArray[@]}")
-# }

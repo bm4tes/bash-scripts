@@ -18,10 +18,9 @@ random_int() {
     local amount=${3}
     local defaultAmount=1
 
-    if [ -z ${3} ]
-    then
+    if [ -z ${3} ]; then
         amount=${defaultAmount}
     fi
 
-    shuf –i ${lowerLimit}-${upperLimit} –n ${amount}
+    shuf -i ${lowerLimit}-${upperLimit} -n ${amount}
 }

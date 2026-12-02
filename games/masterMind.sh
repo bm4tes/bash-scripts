@@ -91,7 +91,7 @@ determineCorrectColors() {
                 ((correctColors++))
                 ((k = i + 1))
                 codeResidual=${codeResidual:0:$i}${codeResidual:$k}
-                break # <--- FIX: Halts inner loop to enforce 1:1 peg consumption
+                break
             fi
         done
         guessResidual=${guessResidual:1} # Shift to next guess peg
